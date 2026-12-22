@@ -83,7 +83,11 @@ secrets/
 # ---------- Data & Artifacts ----------
 # UCI Online Retail raw dataset — ~22 MB. Download separately (see README / W1-B).
 # If you must commit it, use Git LFS: `git lfs track "*.xlsx"`
-data/
+#
+# data/* ignores the folder's contents but keeps the folder trackable,
+# so data/.gitkeep can be committed as a placeholder.
+data/*
+!data/.gitkeep
 *.xlsx
 *.xls
 *.csv
@@ -103,7 +107,6 @@ artifacts/
 outputs/
 models/
 checkpoints/
-*.log
 
 # ---------- Docker / Service volumes ----------
 .docker/
@@ -126,12 +129,7 @@ temp/
 *~
 
 # ---------- Testing / Coverage ----------
-.coverage
 coverage.xml
-*.cover
-.pytest_cache/
-.tox/
-.nox/
 tests/_artifacts/
 tests/_tmp/
 
@@ -148,7 +146,6 @@ tests/_tmp/
 *.sublime-project
 *.sublime-workspace
 .vim/
-*.swp
 *.swo
 .history/
 
@@ -163,7 +160,6 @@ Thumbs.db
 desktop.ini
 
 # ---------- Misc ----------
-*.egg
 *.whl
 *.tar.gz
 *.zip
